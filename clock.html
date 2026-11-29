@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analogue Watch Magic</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f172a;
+            font-family: sans-serif;
+        }
+
+        /* Duara kuu la saa */
+        .clock {
+            width: 300px;
+            height: 300px;
+            background: #000;
+            border: 8px solid #00ff88;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px #00ff88;
+        }
+
+        /* Kituo cha katikati ambapo mishale inashikizwa */
+        .clock::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #00ff88;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 10;
+               }       /* Muundo wa mishale kwa ujumla */
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom; /* Inalazimisha mshale uzungukie upande wake wa chini (katikati ya saa) */
+            border-radius: 10px;
+            transform: translateX(-50%) rotate(0deg);
+        }
+
+        /* Mshale wa Saa (Mfupi na mnene) */
+        .hour {
+            width: 8px;
+            height: 70px;
+            background: white;
+            z-index: 3;
+        }
+
+        /* Mshale wa Dakika (Mrefu kidogo) */
+        .minute {
+            width: 6px;
+            height: 100px;
+            background: #94a3b8;
+            z-index: 4;
+        }
+
+        /* Mshale wa Sekunde (Mwembamba na mwekundu) */
+        .second {
+            width: 3px;
+            height: 120px;
+            background: #ef4444;
+            z-index: 5;
+        }
+        /* Muundo wa jumla wa namba zote */
+.number{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.number span{
+    display: block;
+}
+
+/* Position + counter-rotate */
+.n1  { transform: rotate(30deg)  translateY(-120px); }
+.n1 span  { transform: rotate(-30deg); }
+
+.n2  { transform: rotate(60deg)  translateY(-120px); }
+.n2 span  { transform: rotate(-60deg); }
+
+.n3  { transform: rotate(90deg)  translateY(-120px); }
+.n3 span  { transform: rotate(-90deg); }
+
+.n4  { transform: rotate(120deg) translateY(-120px); }
+.n4 span  { transform: rotate(-120deg); }
+
+.n5  { transform: rotate(150deg) translateY(-120px); }
+.n5 span  { transform: rotate(-150deg); }
+
+.n6  { transform: rotate(180deg) translateY(-120px); }
+.n6 span  { transform: rotate(-180deg); }
+
+.n7  { transform: rotate(210deg) translateY(-120px); }
+.n7 span  { transform: rotate(-210deg); }
+
+.n8  { transform: rotate(240deg) translateY(-120px); }
+.n8 span  { transform: rotate(-240deg); }
+
+.n9  { transform: rotate(270deg) translateY(-120px); }
+.n9 span  { transform: rotate(-270deg); }
+
+.n10 { transform: rotate(300deg) translateY(-120px); }
+.n10 span { transform: rotate(-300deg); }
+
+.n11 { transform: rotate(330deg) translateY(-120px); }
+.n11 span { transform: rotate(-330deg); }
+
+.n12 { transform: rotate(0deg) translateY(-120px); }
+.n12 span { transform: rotate(0deg); }
+/* Muundo wa jumla wa mistari yote ya dakika */
+.tick {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;      /* Mwembamba sana kama mshale */
+    height: 10px;    /* Mfupi tu */
+    background: #00ff88; /* Rangi ile ile ya ukingo wa saa */
+    margin-left: -1px; /* Kuweka katikati kabisa ya mhimili wa X */
+    margin-top: -5px;  /* Kuweka katikati kabisa ya mhimili wa Y */
+}
+
+/* Kusukuma mistari kwenye ukingo kwa kutumia hesabu zetu */
+.t5  { transform: rotate(30deg)  translateY(-140px); }
+.t10 { transform: rotate(60deg)  translateY(-140px); }
+.t15 { transform: rotate(90deg)  translateY(-140px); }
+.t20  { transform: rotate(120deg)  translateY(-140px); }
+.t25 { transform: rotate(150deg)  translateY(-140px); }
+.t30 { transform: rotate(180deg)  translateY(-140px); }
+.t35  { transform: rotate(210deg)  translateY(-140px); }
+.t40 { transform: rotate(240deg)  translateY(-140px); }
+.t45 { transform: rotate(270deg)  translateY(-140px); }
+.t50  { transform: rotate(300deg)  translateY(-140px); }
+.t55 { transform: rotate(330deg)  translateY(-140px); }
+.t60 { transform: rotate(0deg)  translateY(-140px); }
+.digital-time {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #00ff88;
+    font-family: monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+
+    <div class="clock">
+<div class="number n1"><span>1</span></div>
+<div class="number n2"><span>2</span></div>
+<div class="number n3"><span>3</span></div>
+<div class="number n4"><span>4</span></div>
+<div class="number n5"><span>5</span></div>
+<div class="number n6"><span>6</span></div>
+<div class="number n7"><span>7</span></div>
+<div class="number n8"><span>8</span></div>
+<div class="number n9"><span>9</span></div>
+<div class="number n10"><span>10</span></div>
+<div class="number n11"><span>11</span></div>
+<div class="number n12"><span>12</span></div>
+
+<div class="tick t5"></div>
+<div class="tick t10"></div>
+<div class="tick t15"></div>
+<div class="tick t20"></div>
+<div class="tick t25"></div>
+<div class="tick t30"></div>
+<div class="tick t35"></div>
+<div class="tick t40"></div>
+<div class="tick t45"></div>
+<div class="tick t50"></div>
+<div class="tick t55"></div>
+<div class="tick t60"></div>
+
+        <div class="hand hour" id="hourHand"></div>
+        <div class="hand minute" id="minuteHand"></div>
+        <div class="hand second" id="secondHand"></div>
+
+        <div class="digital-time" id="digitalTime">00:00:00</div>
+    </div>
+
+    <script>
+        const hourHand = document.getElementById('hourHand');
+        const minuteHand = document.getElementById('minuteHand');
+        const secondHand = document.getElementById('secondHand');
+        const dis = document.getElementById('digitalTime');
+
+        function runClock() {
+            // 1. Chukua muda wa sasa wa mfumo wa kompyuta/simu
+            const sasa = new Date();
+            const sekunde = sasa.getSeconds();
+            const dakika = sasa.getMinutes();
+            const saa = sasa.getHours();
+            const millisecond = sasa.getMilliseconds()
+
+            const sekunde1 = sasa.getSeconds().toString().padStart(2, '0');
+            const dakika1 = sasa.getMinutes().toString().padStart(2, '0');
+            const saa1 = sasa.getHours().toString().padStart(2, '0');
+
+            const secondDegrees = (sekunde / 60) * 360 + (millisecond/1000) * 6;
+       
+            const minuteDegrees = (dakika / 60) * 360 + (sekunde / 60) * 6;
+            
+            const hourDegrees = (saa / 12) * 360 + (dakika / 60) * 30;
+
+            secondHand.style.transform = `translateX(-50%) rotate(${secondDegrees}deg)`;
+            minuteHand.style.transform = `translateX(-50%) rotate(${minuteDegrees}deg)`;
+            hourHand.style.transform = `translateX(-50%) rotate(${hourDegrees}deg)`;
+            dis.innerHTML = `${saa1} : ${dakika1} : ${sekunde1} `; 
+        }
+
+        setInterval(runClock, 20);
+        runClock();
+    </script>
+</body>
+</html>

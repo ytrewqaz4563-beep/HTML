@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        padding: 0;
+        margin: 0;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }
+    ul{
+        display: inline-flex;
+        padding: 20px;
+        gap: 30px;
+    }
+    ul li {
+        --active-color: #000;
+        list-style-type: none;
+        font-size: 16px;
+        font-weight: 400px;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s cubic-bezier(0.215, 0.610, 0.355, 1);
+    }
+    ul li:hover{
+        color: #000;
+        transform: translateY(-2px);
+    }
+    ul li::after{
+        content: "";
+        height: 3px;
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        transform: scale(0);
+        background-color: var(---active-color);
+        border-radius: 3px;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: all 0.3s ease;
+    }
+    ul li:hover::after{
+        transform: scaleX(1);
+        transform: scale(1);
+    }
+    .squares{
+        height: 50px;
+        width: 50px;
+    }
+    .board{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        height: 100px;
+        width: 100px;
+    }
+    .nav{
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+</style>
+<body>
+    <div class="nav">
+    <ul class="a"><li>Greetings</li>
+    <li>Excuses</li >
+<li>Thank you</li >
+<li>Sorry</li ></ul>
+</div>
+<div class="board"></div>
+<script>
+    var colors = ["#bca123", "#dcb12a", "#baef34", "#34a1cd"];
+    var board = document.querySelector(".board"); 
+    
+    // Select all the individual 'li' text items
+    var textItems = document.querySelectorAll(".a li");
+
+    for (let i = 0; i < colors.length; i++) {
+        var squares = document.createElement("div");
+        squares.classList.add("squares");
+        squares.style.backgroundColor = colors[i];
+        
+        // Store the specific color on the square element itself
+        squares.dataset.color = colors[i];
+        
+        squares.addEventListener("click", function() {
+            // Get the color of the clicked square
+            var selectedColor = this.dataset.color;
+            
+            // Loop through each text item and change its color
+            textItems.forEach(item => {
+                item.style.setProperty('---active-color',colors[i]);
+                item.style.color = colors[i];
+
+            });
+        });
+
+        board.appendChild(squares);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Typing and Deleting with Switch</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #222;
+            color: #56a9da;
+            font-size: 30px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body onload="wrte()">
+
+    <div id="board"></div>
+
+    <script>
+        let board = document.getElementById("board");
+        
+        let maneno = ["Hello, I am Kolin.", "I am deleting one by one!"];
+        let neno_index = 0; 
+        let herufi_index = 0;
+        let hatua = "kuandika"; // Hatua zetu zitakuwa: "kuandika", "kusubiri", au "kufuta"
+
+        function wrte() {
+            let neno_la_sasa = maneno[neno_index];
+
+            switch (hatua) {
+                
+                case "kuandika":
+                    // 1. Inaongeza herufi moja moja mbele
+                    board.innerHTML = neno_la_sasa.substring(0, herufi_index);
+                    herufi_index++;
+
+                    if (herufi_index > neno_la_sasa.length) {
+                        hatua = "kusubiri"; // Neno likiisha, nenda kwanza kasubiri
+                        setTimeout(wrte, 1500); 
+                    } else {
+                        setTimeout(wrte, 150); // Kasi ya kuandika
+                    }
+                    break;
+
+                case "kusubiri":
+                    // 2. Hatua hii haifuti kitu, inabadilisha tu gia kwenda kwenye kufuta
+                    hatua = "kufuta";
+                    wrte();
+                    break;
+
+                case "kufuta":
+                    // 3. Inapunguza herufi moja moja kwa kurudi nyuma
+                    herufi_index--;
+                    board.innerHTML = neno_la_sasa.substring(0, herufi_index);
+
+                    if (herufi_index === 0) {
+                        // Herufi zikiisha kabisa, badilisha neno na urudi hatua ya kuandika
+                        neno_index = (neno_index + 1) % maneno.length; 
+                        hatua = "kuandika";
+                        setTimeout(wrte, 500); // Inasubiri nusu sekunde kabla ya kuandika neno jipya
+                    } else {
+                        setTimeout(wrte, 50); // Kasi ya kufuta (inafuta haraka zaidi kuliko kuandika)
+                    }
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

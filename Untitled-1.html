@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .board{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .squares{
+        height: 100px;
+        width: 100px;
+        font-size: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid black;
+    }
+</style>
+<body>
+    <div class="board"></div>
+    <script>
+       let gameState = [
+        "","","", "","","", "","",""
+    ];
+    let board = document.querySelector(".board");
+    let index = 0;
+    let winCond = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8], 
+        [0, 3, 6], [1, 4, 7], [2, 5, 8], 
+        [0, 4, 8], [2, 4, 6]             
+    ];
+
+    for(let i=0;i<3;i++){
+        for(let a=0;a<3;a++){
+            let div = document.createElement("div");
+            div.classList.add('squares');
+            div.id = index;
+            index++;
+
+            div.addEventListener('click',()=>{
+                if(div.innerText === ""){
+                    div.innerText = "X";
+
+                    let isClicked = div.id;
+                    gameState[isClicked] = "X";
+                    
+                    // Call the computer mind
+                    computerMove();
+                    console.log("Current Game Board Data", gameState);
+                }
+            });
+            board.appendChild(div);
+        }
+    }
+
+    function computerMove(){
+        // 1. SCAN WINNING CONDITIONS TO WIN OR BLOCK
+        for(let condition of winCond){
+            let [area1, area2, area3] = condition;
+            let values = [gameState[area1], gameState[area2], gameState[area3]];
+
+            // Added missing => arrows here
+            let countx = values.filter(v => v === "X").length;
+            let counto = values.filter(v => v === "O").length;
+            
+            // Fixed the empty space check
+            let emptyset = [area1, area2, area3].filter(pos => gameState[pos] === "");
+
+            // RULE 1: Win if computer has 2 in a row
+            if(counto === 2 && emptyset.length === 1){
+                executeMove(emptyset[0]);
+                return;
+            }
+
+            // RULE 2: Block if player has 2 in a row (Fixed case-sensitivity of countx)
+            if(countx === 2 && emptyset.length === 1){
+                executeMove(emptyset[0]);
+                return;
+            }
+        }
+
+        // RULE 3: Take the center if available
+        if(gameState[4] === ""){
+            executeMove(4); // Changed from emptyset[4] to just 4
+            return;
+        }
+
+        // RULE 4: Fallback to the first open space
+        for(let c=0; c<gameState.length; c++){
+            if(gameState[c] === ""){ // Look directly at the board
+                executeMove(c); // Pass the position index 'c'
+                return;
+            }
+        }
+    }
+
+    function executeMove(targetId) {
+        gameState[targetId] = "O";
+        let targetSquare = document.getElementById(targetId);
+        targetSquare.innerText = "O";
+    }
+    </script>
+</body>
+</html>

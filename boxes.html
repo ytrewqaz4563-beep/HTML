@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 5 - Complete</title>
+</head>
+<style>
+    *, *::after, *::before {
+        box-sizing: border-box;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        background-color: #f0f4f8;
+        font-family: sans-serif;
+    }
+    .boxes {
+        height: 20rem; /* Tulipunguza urefu kidogo ili mabox yasiwe marefu sana kwenda chini */
+        width: 35rem;  /* Tuliongeza upana ili nguzo 3 zipate nafasi ya kutanuka pembeni */
+        background-color: rgb(199, 223, 238);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 🔥 SULUHISHO: Nguzo 3 zinazolingana */
+        border-radius: 10px;
+        gap: 20px;
+        padding: 15px;
+        align-items: center; /* Inayaweka mabox katikati ya box kubwa kwenda juu na chini */
+    }
+    .box {
+        padding: 12px;
+        border: none;
+        background-color: antiquewhite;
+        border-radius: 10px;
+        height: 120px; /* Urefu maalum wa kila box la ndani */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: #333;
+        transition: all 0.3s ease; /* Uchawi wako wa mabadiliko laini */
+    }
+    .box:hover {
+        border: 2px solid rgb(9, 87, 189);
+        background-color: blueviolet;
+        color: white; /* Inafanya maandishi yaonekane vizuri kwenye background ya giza */
+        transform: translateY(-9px); /* Uchawi wako wa kunyanyuka juu */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Kivuli kidogo chini ya box lililonyanyuka */
+    }
+</style>
+<body>
+    <div class="boxes">
+        <div class="box">Box1</div>
+        <div class="box">Box2</div>
+        <div class="box">Box3</div>
+    </div>
+</body>
+</html>

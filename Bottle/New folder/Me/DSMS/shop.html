@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSMS Portal Workspace</title>
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+    <div class="nav">
+        <ul>
+            <li id="nav-home">Home</li>
+            <li>About</li>
+            <li>Contacts</li>
+            <li>Help</li>
+        </ul>
+    </div>
+    
+    <div class="btns">
+        <button class="login">Login</button>
+        <button id="signin">Sign up</button>
+    </div>
+
+    <div class="card-container">
+        
+        <div class="home-hero active-view" id="home-view">
+            
+            <div class="home-text-block">
+                <h1>Welcome to DSMS Portal</h1>
+                <p class="subtitle">
+                    Welcome to the Digital Shop Management System (DSMS).
+                     This is a streamlined, secure platform designed to make browsing,
+                      tracking, and managing your shopping experience effortless. Driven
+                      by modern database speed and clean protection parameters, 
+                      speed meets total security here.
+                </p>
+            </div>
+            
+            <div class="components">
+                <div class="comp">
+                    Live Stock Inventory
+                    <span>Real-time tracking of marketplace levels and 
+                        inventory distribution updates instantly.</span>
+                </div>
+                <div class="comp">
+                    Fast processing
+                    <span>Obtain optimized response about entreprise.</span>
+                </div>
+                <div class="comp">
+                    Occupy business growth
+                    <span>Management of inflows and outflows and instant 
+                        calculations for both profit and loss.</span>
+                </div>
+                <div class="comp">
+                    Smart state tracking
+                    <span> Gain alerts and warnings in bussiness operations 
+                        for sustainable development.</span>
+                </div>
+                <div class="comp">
+                    Optimize stock and data
+                    <span>Keep and orgaise transactions, track stock and organise 
+                        data in organised manner</span>
+                </div>
+            </div>
+
+        </div>
+
+        <form action="shop.php" method="post">
+            <div id="signin-card">
+                <div class="input-group">
+                    <input type="text" name="Username" id="sign-name" placeholder=" " required>
+                    <label for="sign-name">Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="Password" id="sign-Password" placeholder=" " required>
+                    <label for="sign-Password">Password</label>
+                </div>
+                <button type="submit" id="btn-sign">Register</button>
+            </div>
+        </form>
+
+        <form action="login.php" method="post">
+            <div id="login-card">
+                <div class="input-group">
+                    <input type="text" name="Name" id="log-name" placeholder=" " required>
+                    <label for="log-name">Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="Password" id="log-Password" placeholder=" " required>
+                    <label for="log-Password">Password</label>
+                </div>
+                <button type="submit" id="btn-log">Login</button>
+                <a href="#">Forget Password</a>
+            </div>
+        </form>
+        
+    </div>
+<div class="dashboard-hero" id="dashboard-view">
+    <div class="dash-sidebar">
+        <div class="user-profile">
+            <div class="avatar">U</div>
+            <h3 id="message"></h3>
+            <span class="role">Store Administrator</span>
+        </div>
+        <div class="quick-stats">
+            <div class="stat-item">
+                <span class="stat-num">Financial Status</span>
+                <span class="stat-label"></span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">Increase Sales</span>
+                <span class="stat-label" ahr>Learn More</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dash-grid">
+        <div class="dash-card interactive">
+            <div class="icon">📦</div>
+            <h4>Inventory Manager</h4>
+            <p>Update stock, add items, and track low quantity warnings.</p>
+        </div>
+        <div class="dash-card interactive">
+            <div class="icon">📊</div>
+            <h4>Sales Analytics</h4>
+            <p>View visual performance sheets, revenue, and store reports.</p>
+        </div>
+        <div class="dash-card interactive">
+            <div class="icon">👥</div>
+            <h4>Customer Log</h4>
+            <p>Manage accounts, buyer profiles, and purchase histories.</p>
+        </div>
+        <div class="dash-card interactive">
+            <div class="icon">⚙️</div>
+            <h4>System Settings</h4>
+            <p>Configure payment methods, tax rules, and profile security.</p>
+        </div>
+    </div>
+</div>
+    <script src="shop.js"></script>
+</body>
+</html>

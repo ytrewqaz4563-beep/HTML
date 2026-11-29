@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Card Slider</title>
+</head>
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, blueviolet 30%, rgb(171, 45, 245) 100%);
+        font-family: sans-serif;
+    }
+    
+    /* The main wrapper card */
+    .card {
+        height: 400px;
+        width: 400px;
+        display: flex; /* Aligns red and green side-by-side */
+        position: relative; /* Keeps the slider locked inside this card */
+        border-radius: 10px;
+        overflow: hidden; /* Keeps the corner radius clean */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    /* Give both sides an equal initial share */
+    .greenc, .redc {
+        height: 100%;
+        transition: width 0.05s linear; /* Smooths out the dragging movement */
+    }
+    
+    .greenc {
+        background-color: #2ecc71; /* A slightly nicer green */
+        flex-grow: 1; /* Green automatically fills whatever space Red leaves behind */
+    }
+    
+    .redc {
+        background-color: #e74c3c; /* A slightly nicer red */
+        width: 50%; /* Starts at exactly half */
+    }
+    
+    /* The Slider Control */
+    input[type="range"] {
+        -webkit-appearance: none;
+        height: 0;
+        pointer-events: all;
+        position: absolute;
+        bottom: 20px; /* Positions it nicely at the bottom of the card */
+        left: 10%;
+        width: 80%;
+        cursor: pointer;
+        -webkit-user-select: none; /* Prevents text/element selection on iOS Safari */
+    -moz-user-select: none;    /* Prevents selection on Firefox Mobile */
+    -ms-user-select: none;     /* Prevents selection on Internet Explorer/Edge */
+    user-select: none;         /* Standard rule */
+    -webkit-touch-callout: none; /* Disables the default callout menu on long-press (iOS) */
+    -webkit-tap-highlight-color: transparent;
+    }
+    input[type= "range"]:focus{
+        outline: none;
+        box-shadow: none;
+    }
+</style>
+<body>
+
+    <div class="card">
+        <div class="redc"></div>
+        <div class="greenc"></div>
+        <input type="range" id="change" min="0" max="100" value="50">
+    </div>
+
+    <script>
+        let rng = document.getElementById('change');
+        let red = document.querySelector('.redc');
+
+        rng.addEventListener('input', (e) => {
+            let vl = e.target.value;
+            // Using backticks allows ${vl} to inject the slider value dynamically
+            red.style.width = `${vl}%`; 
+        });
+    </script>
+</body>
+</html>

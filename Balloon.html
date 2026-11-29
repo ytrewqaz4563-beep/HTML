@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg,#f0f1f3 0%, #86a7a7 100%);
+    }
+
+    .balloon {
+        height: 100px;
+        width: 100px;
+        border-radius: 50%;
+        background:  #22c55e;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.15), 
+                    0 10px 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+.balloon::before {
+        content: '';
+        position: absolute;
+        top: 15%;
+        left: 15%;
+        width: 20%;
+        height: 20%;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 70%;
+    }
+
+    #increase {
+        position: absolute;
+        bottom: 20px;
+        height: 50px;
+        border-radius: 25px;
+        right: 10px;
+    }
+
+    #reset {
+        position: absolute;
+        bottom: 20px;
+        height: 50px;
+        border-radius: 25px;
+        left: 10px;
+    }
+    #score{
+        height: 50px;
+        background-color: rgb(163, 154, 154);
+        position: absolute;
+        top: 10px;
+        width: 100px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+        font-weight: bold;
+    }
+    #num{
+        background-color: blueviolet;
+        height: 50%;
+        width: 40%;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #burst-card{
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100px;
+        width: 280px;
+        background: linear-gradient(140deg, #86a7a7 5%,#494b4a 100%);
+        border: 3px solid rgb(189, 127, 127);
+        border-radius: 5px;
+        opacity: 0;
+        transition: all 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+</style>
+
+<body>
+    <div id="burst-card">
+        <p id="">🎇The balloon has burst🎇 </p>
+        <p>Reset the game to continue</p>
+    </div>
+    <div id="score">Score: <div id="num">0</div></div>
+    <div class="balloon"></div>
+    <button id="increase">Increase Size</button>
+    <button id="reset">Reset Size</button>
+    <script>
+        var btn = document.getElementById("increase");
+        const balloon = document.querySelector('.balloon');
+        var btnreset = document.getElementById("reset");
+        var score = document.getElementById("num");
+        var card = document.getElementById("burst-card");
+        let size = 100;
+        var i = 0;
+        var a =0;
+        var colors = ["yellow", "blue", "orange"];
+        btn.addEventListener('click', function () {
+            if(a >= 20)return;
+            size += 10;
+            balloon.style.width = size + 'px';
+            balloon.style.height = size + 'px';  
+            balloon.style.background = colors[i];
+            i = (i + 1)%colors.length;
+            a += 1;
+            score.innerHTML = a;
+            if(a >= 20){
+               card.style.opacity = 1;
+               balloon.style.opacity = 0;
+            }
+        }
+        );
+        btnreset.addEventListener('click', function () {
+            balloon.style.width = '100px';
+            balloon.style.height = '100px';
+            balloon.style.background = ' #22c55e';
+            size = 100;
+            balloon.style.opacity = 1;
+            card.style.opacity = 0;
+            a = 0;
+            score.innerHTML = a;
+        });
+    </script>
+</body>
+
+</html>
