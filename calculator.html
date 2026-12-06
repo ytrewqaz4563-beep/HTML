@@ -1,30 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculator</title>
-</head>
-<style>
-    body{
-        heigth: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+  </head>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
     }
-    .btns{
-        background: gray;
-        heigth: 50px;
-        width: 50px;
-        margin: 5px;
+    .btns {
+      position: absolute;
+      background: #f8f9fa;
+      bottom: 5px;
+      height: 400px;
+      width: 290px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      border-radius: 5px;
+      align-items: center;
+      justify-items: center;
     }
-</style>
-<body>
-    <div class="btns">
-    </div>
+    .numbs,
+    .ops,
+    .cons {
+      background: #e2e8f0;
+      transition: all 0.2s ease-in-out;
+      border: none;
+      color: #1a202c;
+      height: 65px;
+      border-radius: 5px;
+      width: 65px;
+    }
+    .ops {
+      background: #ff9f1c;
+      color: #fff;
+    }
+    .cons {
+      background: #2563eb;
+      color: #fff;
+    }
+    .numbs:active {
+      transform: scale(0.9);
+    }
+    .screen {
+      height: 150px;
+      width: 290px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 2rem;
+      position: absolute;
+      display: flex;
+      box-sizing: border-box;
+      text-align: right;
+      align-items: flex-end;
+      justify-content: flex-end;
+      font-variant-numeric: tabular-nums;
+      top: 35px;
+      border-radius: 5px;
+    }
+  </style>
+  <body>
+    <div class="screen"></div>
+    <div class="btns"></div>
     <script>
-        let btn = document.querySelector("btns");
-        btn.add.classList("btns");
+      let btn = document.querySelector(".btns");
+      let display = document.querySelector(".screen");
+      const buttonsArray = [
+        "AC",
+        "+/-",
+        "%",
+        "÷",
+        "7",
+        "8",
+        "9",
+        "×",
+        "4",
+        "5",
+        "6",
+        "-",
+        "1",
+        "2",
+        "3",
+        "+",
+        "0",
+        ".",
+        "x",
+        "=",
+      ];
+      for (let i = 0; i < 5; i++) {
+        for (let j = 0; j < 4; j++) {
+          let button = document.createElement("button");
+          button.textContent = buttonsArray[i * 4 + j];
+          btn.appendChild(button);
+          button.classList.add("numbs");
+          if ((i === 0 && j === 0) || (i === 4 && j === 3)) {
+            button.classList.add("cons");
+          } else if (
+            (i === 0 && j === 3) ||
+            (i === 1 && j === 3) ||
+            (i === 2 && j === 3) ||
+            (i === 3 && j === 3)
+          ) {
+            button.classList.add("ops");
+          }
+          button.addEventListener("click", function () {
+            if (button.textContent === "AC") {
+              display.textContent = "";
+            } else if (button.textContent === "=") {
+              try {
+                let expression = display.textContent
+                  .replace(/×/g, "*")
+                  .replace(/÷/g, "/");
+                display.textContent = eval(expression);
+              } catch {
+                display.textContent = "Error";
+              }
+            } else if (button.textContent === "x") {
+              display.textContent = display.textContent.slice(0, -1);
+            } else if (button.textContent === "+/-") {
+              if (display.textContent !== "") {
+                display.textContent = String(
+                  parseFloat(display.textContent) * -1,
+                );
+              }
+            } else if (button.textContent === "%") {
+              if (display.textContent !== "") {
+                display.textContent = String(
+                  parseFloat(display.textContent) / 100,
+                );
+              }
+            } else {
+              display.textContent += button.textContent;
+            }
+          });
+        }
+      }
+      btn.classList.add("btns");
     </script>
-</body>
+  </body>
 </html>
